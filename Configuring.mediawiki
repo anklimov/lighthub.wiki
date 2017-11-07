@@ -9,7 +9,7 @@ Below is brief explanation of basic configuration values:
 
 
 {
-  "mqtt":["192.168.88.2","teplo"], //ip address and client id of mqtt broker (sorry, not used yet)
+  "mqtt":["192.168.88.2","teplo"], //ip address and client id of mqtt broker (sorry, not used yet, IP is hardcoded)
 
 // 1-Wire configuration chapter. "device#":{"emit":"mqtt topic suffix to report temp. measurements", "item":"local ite$
   "ow":{
