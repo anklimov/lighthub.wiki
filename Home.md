@@ -4,7 +4,7 @@
 * [Compiling and flashing](https://github.com/anklimov/lighthub/wiki/Compiling-and-flashing) 
 * Configuring
 * [Channel commands](https://github.com/anklimov/lighthub/wiki/Channel-commands)
-* OpenHab integration
+* [OpenHab integration](https://github.com/anklimov/lighthub/wiki/OpenHab--integration)
 
 Welcome to the LightHub wiki!
 LightHub is Flexible, Arduino-Mega based SmartHome controller
