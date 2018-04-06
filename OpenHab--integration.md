@@ -1,9 +1,11 @@
 Initially, LightHub was developed taking in the mind integration with Openhub. Thus that is easy.
-All integration assuming throw MQTT broker as extension of OpenHab's message bus.
-First of all, you need to install MQTT binding via "Paper UI" and then configure broker connection for your OpenHab
 
-The followed examples are for OpenHab 2
-The patch of your configuration files is system-depended
+All integration using MQTT broker as extension of OpenHab's message bus.
+
+First of all, you need to install MQTT binding via "Paper UI" and then configure broker connection for your OpenHab.
+
+The followed examples are for OpenHab 2.
+The patch of your configuration files is system-depended.
 For examples, for UNIX installations from repository configuration path is /etc/openhab2/
 
 File: services/mqtt.cfg
