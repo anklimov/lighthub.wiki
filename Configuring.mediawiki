@@ -1,7 +1,9 @@
-The controller trying to load JSON config from hardcoded (sorry, to be configured) address "http://192.168.88.2/12-12-12-12-12-12.config.json", where "12-12....12" is controller's MAC address upon raising LAN connection every reboot
-
-If succeed - it continue to running normally. If not - controller trying to load JSON config from NVRAM
-There is possible to store config in NVRAM after testing using "save" cli command.
+# Boot sequence:
+* Trying to load JSON config from NVRAM. If config is valid JSON structure - start to operating (to avoid dependance from network and allow local control)
+* Trying to retrieve MAC address, stored in NVRAM. If ok - using retrieved MAC. If not - using CUSTOM_FIRMWARE_MAC (see compilers directives). If not configured - using hardcoded DEFAULT_FIRMWARE_MAC = {0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0}
+* Starting LAN with DHCP (static address configuring in roadmap)
+* Trying to load JSON config from  address "http://MY_CONFIG_SERVER/12-12-12-12-12-12.config.json", where "12-12....12" is controller's MAC address and MY_CONFIG_SERVER - compiler's directive. If not configured = lazyhome.ru used
+* After parsing of loaded config, performing re-initialization of objects, except number of DMX channels. There is possible to store loaded config in NVRAM after some testing using "save" cli command.
 
 The example of config files you can find in config folder
 Note: in real configs comments are not allowed
