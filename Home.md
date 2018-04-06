@@ -1,9 +1,9 @@
 # Table of content
 
 * Home
-* Compiling and flashing
+* [Compiling and flashing](https://github.com/anklimov/lighthub/wiki/Compiling-and-flashing) 
 * Configuring
-* [Channel commands] (https://github.com/anklimov/lighthub/wiki/Channel-commands)
+* [Channel commands](https://github.com/anklimov/lighthub/wiki/Channel-commands)
 * OpenHab integration
 
 Welcome to the LightHub wiki!
