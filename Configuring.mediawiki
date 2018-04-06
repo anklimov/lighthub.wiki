@@ -1,9 +1,13 @@
-# Boot sequence:
+Boot sequence:
 * Trying to load JSON config from NVRAM. If config is valid JSON structure - start to operating (to avoid dependance from network and allow local control)
 * Trying to retrieve MAC address, stored in NVRAM. If ok - using retrieved MAC. If not - using CUSTOM_FIRMWARE_MAC (see compilers directives). If not configured - using hardcoded DEFAULT_FIRMWARE_MAC = {0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0}
 * Starting LAN with DHCP (static address configuring in roadmap)
 * Trying to load JSON config from  address "http://MY_CONFIG_SERVER/12-12-12-12-12-12.config.json", where "12-12....12" is controller's MAC address and MY_CONFIG_SERVER - compiler's directive. If not configured = lazyhome.ru used
 * After parsing of loaded config, performing re-initialization of objects, except number of DMX channels. There is possible to store loaded config in NVRAM after some testing using "save" cli command.
+
+Useful CLI commands:
+* set 11:22:33:44:55:66  - writing custom MAC address to NVRAM
+* save - writing currently loaded config from RAM to NVRAM
 
 The example of config files you can find in config folder
 Note: in real configs comments are not allowed
@@ -30,19 +34,19 @@ Below is brief explanation of basic configuration values:
 #define I_CMD  3 //Latest CMD received
 #define I_EXT  4 //Chanell-depended extension - array
 
-There are two mandatory elements in item's array type and address
+There are two mandatory elements in item's array: type and address
 // 1-st element of array is item type
 
 // Item types:
-#define CH_DIMMER 0   //DMX 1 ch
-#define CH_RGBW    1   //DMX 4 ch
-#define CH_RGB     2   //DMX 3 ch
+#define CH_DIMMER 0    //DMX out 1 ch
+#define CH_RGBW    1   //DMX out 4 ch
+#define CH_RGB     2   //DMX out 3 ch
 #define CH_PWM     3   //PWM output directly to PIN
 #define CH_MODBUS  4   //Modbus AC Dimmer
 #define CH_THERMO  5   //Simple ON/OFF thermostat
 #define CH_RELAY   6   //ON_OFF relay output
 #define CH_GROUP   7  //Group pseudochannel
-#define CH_VCTEMP  8  //Vacom PID regulator
+#define CH_VCTEMP  8  //Vacom PID thermo - regulator (Ventilation set)
 #define CH_VC      9  //Vacom modbus motor regulator
 
  Address is channel depended. Pin for relay, modbus address for modbus channel, DMX address for DMX-512 channel, array$
@@ -50,7 +54,7 @@ There are two mandatory elements in item's array type and address
 
  "items":{
 // Example of array
-        "all":[7,["h_entr","h_bath1","h_bath2","h_balk1","h_balk2","h_boil1","h_boil2","h_polotenc","spots_en","light_$
+        "all":[7,["h_entr","h_bath1","h_bath2","h_balk1","h_balk2","h_boil1","h_boil2","h_polotenc","spots_en"]]
 
 // Examples of Thermostate items  [type,pin,temperatureC]
         "h_bath1":[5,24,33],
@@ -96,7 +100,7 @@ There are two mandatory elements in item's array type and address
 
 "in":{
           "41":{"T":0,"emit":"/myhome/in/all","scmd":"HALT","rcmd":"REST"}, //Emits HALT on close contact, REST on open
-          "37":{"item":"spots_en","scmd":"TOGGLE","rcmd":"TOGGLE"}, //Toggle on/off local spots every changing state of$
+          "37":{"item":"spots_en","scmd":"TOGGLE","rcmd":"TOGGLE"}, //Toggle on/off local spots every changing state of PIN
           "38":{"emit":"/myhome/in/light","scmd":"TOGGLE","rcmd":"TOGGLE"}, //Toggle remote light on local switch
           "40":{"T":1,"emit":"/myhome/out/all","scmd":"HALT","rcmd":"REST"}, ////not deployed yet
           "39":{"emit":"/myhome/s_out/water_leak"}
