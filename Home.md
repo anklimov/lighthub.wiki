@@ -2,7 +2,7 @@
 
 * Home
 * [Compiling and flashing](https://github.com/anklimov/lighthub/wiki/Compiling-and-flashing) 
-* Configuring
+* [Configuring](https://github.com/anklimov/lighthub/wiki/Configuring)
 * [Channel commands](https://github.com/anklimov/lighthub/wiki/Channel-commands)
 * [OpenHab integration](https://github.com/anklimov/lighthub/wiki/OpenHab--integration)
 
