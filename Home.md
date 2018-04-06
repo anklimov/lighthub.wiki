@@ -1,3 +1,11 @@
+# Table of content
+
+* Home
+* Compiling and flashing
+* Configuring
+* Channel commands
+* OpenHab integration
+
 Welcome to the LightHub wiki!
 LightHub is Flexible, Arduino-Mega based SmartHome controller
 
