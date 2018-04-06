@@ -1,6 +1,6 @@
-Initially, LightHub was developed taking in the mind integration with Openhub. Thus that is easy.
+Initially, LightHub was developed taking in the mind integration with Openhub. Thus that might be cinfigured easy.
 
-All integration using MQTT broker as extension of OpenHab's message bus.
+All integration done, using MQTT broker as extension of OpenHab's message bus.
 
 First of all, you need to install MQTT binding via "Paper UI" and then configure broker connection for your OpenHab.
 
@@ -52,6 +52,7 @@ And appropriate configuration of LightHub items
 
 
 Note:
-There is not necessary to set-up persistent topics in Openhab nor configure persistent storage in OpenHab. 
+There is not necessary to set-up persistent topics in Openhab nor configure persistent storage in OpenHab.
+ 
 LightHub using persistent MQTT publishing for Status topic /myhome/s_out. After "cold start" and establishing MQTT connection with broker, Lighthub subscribing on Status topic for 5 seconds interval to capture and retrieve previous status from persistent MQTT topic /myhome/s_out 
 
