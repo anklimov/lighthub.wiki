@@ -7,35 +7,35 @@ The patch of your configuration files is system-depended
 For examples, for UNIX installations from repository configuration path is /etc/openhab2/
 
 File: services/mqtt.cfg
-'''
+```
 # URL to the MQTT broker, e.g. tcp://localhost:1883 or ssl://localhost:8883
 mqtt.url=tcp://192.168.88.2:1883
 # Optional. User id to authenticate with the broker.
 mqtt.user=<user>
 # Optional. Password to authenticate with the broker.
 mqtt.pwd=<password>
-'''
+```
 then configure openhab message bus
 File: services/mqtt-eventbus.cfg
-'''
+```
 # Name of the broker from mqtt.cfg 
 broker=mqtt
 # Publish command
 commandPublishTopic=/myhome/in/${item}
 # Receive status
 stateSubscribeTopic=/myhome/s_out/${item}
-'''
+```
 after such kind of configuring, you can use same items name between OpenHab and LightHub
 Example:
 File items/demo.item (sor sitemap demo)
-'''
+```
 Dimmer  bth2    "Ванная люстра [%d %%]" <slider>        (gBath,Lights) ["Lighting"]
 Color   kuh     "RGB Вся Кухня" <slider>        (gKitchen,Lights) ["Lighting"]
 Switch  h_entr     "Corridor"      <heating>   (gEntr, Heating) ["Switchable"]
-'''
+```
 
 And appropriate configuration of LightHub items
-'''
+```
 {
   "dmx":[3,60], //Init 60 channels dmx out on pin 3 (pin def for Mega only)
   "items": {
@@ -46,7 +46,7 @@ And appropriate configuration of LightHub items
    }
 }
 
-'''
+```
 
 
 Note:
