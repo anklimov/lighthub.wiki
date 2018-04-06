@@ -3,7 +3,7 @@
 * Home
 * Compiling and flashing
 * Configuring
-* Channel commands
+* [Channel commands] (https://github.com/anklimov/lighthub/wiki/Channel-commands)
 * OpenHab integration
 
 Welcome to the LightHub wiki!
