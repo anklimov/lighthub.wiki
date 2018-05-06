@@ -1,19 +1,20 @@
-Boot sequence:
+# Boot sequence:
 * Trying to load JSON config from NVRAM. If config is valid JSON structure - start to operating (to avoid dependance from network and allow local control)
 * Trying to retrieve MAC address, stored in NVRAM. If ok - using retrieved MAC. If not - using CUSTOM_FIRMWARE_MAC (see compilers directives). If not configured - using hardcoded DEFAULT_FIRMWARE_MAC = {0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0}
-* Starting LAN with DHCP (static address configuring in roadmap)
+* Starting LAN with DHCP or with static ip if configured
 * Trying to load JSON config from  address "http://MY_CONFIG_SERVER/12-12-12-12-12-12.config.json", where "12-12....12" is controller's MAC address and MY_CONFIG_SERVER - compiler's directive. If not configured = lazyhome.ru used
 * After parsing of loaded config, performing re-initialization of objects, except number of DMX channels. There is possible to store loaded config in NVRAM after some testing using "save" cli command.
 
-Useful CLI commands:
-* set 11:22:33:44:55:66  - writing custom MAC address to NVRAM
+# Useful CLI commands:
+* mac 11:22:33:44:55:66  - writing custom MAC address to NVRAM
 * save - writing currently loaded config from RAM to NVRAM
+* get <servername> - retrieve config from server and store servername to NVRAM
 
 The example of config files you can find in config folder
 Note: in real configs comments are not allowed
 Below is brief explanation of basic configuration values:
 
-
+```
 {
   "mqtt":["mqtt_id","host",port,"user","pass"], //ip address/name and client id of mqtt broker. Port, user, pass - are optional 
 
@@ -27,17 +28,19 @@ Below is brief explanation of basic configuration values:
 
 // Every Lighthub's object are "item": lamp, dimmer, termostat, relay, led etc
 // item is accessible via mqtt bus as /myhome/in/itemname
-
+```
+```
 #define I_TYPE 0 //Type of item
 #define I_ARG  1 //Chanel-type depended argument or array of arguments (pin, address etc)
 #define I_VAL  2 //Latest preset (int or array of presets)
 #define I_CMD  3 //Latest CMD received
 #define I_EXT  4 //Chanell-depended extension - array
-
+```
 There are two mandatory elements in item's array: type and address
 // 1-st element of array is item type
 
 // Item types:
+```
 #define CH_DIMMER 0    //DMX out 1 ch
 #define CH_RGBW    1   //DMX out 4 ch
 #define CH_RGB     2   //DMX out 3 ch
@@ -48,10 +51,11 @@ There are two mandatory elements in item's array: type and address
 #define CH_GROUP   7  //Group pseudochannel
 #define CH_VCTEMP  8  //Vacom PID thermo - regulator (Ventilation set)
 #define CH_VC      9  //Vacom modbus motor regulator
+```
+ 
+Address is channel depended. Pin for relay, modbus address for modbus channel, DMX address for DMX-512 channel, array$
 
- Address is channel depended. Pin for relay, modbus address for modbus channel, DMX address for DMX-512 channel, array$
-
-
+```
  "items":{
 // Example of array
         "all":[7,["h_entr","h_bath1","h_bath2","h_balk1","h_balk2","h_boil1","h_boil2","h_polotenc","spots_en"]]
@@ -106,4 +110,39 @@ There are two mandatory elements in item's array: type and address
           "39":{"emit":"/myhome/s_out/water_leak"}
          }
 }
+```
 
+# Modbus channel
+
+Currently, Lighthub working with Vacom 10 frequency driver (from Danfos) via Modbus RTU and allows control frequency (item type = 9)  and  internal PID controller  (item type = 8 - used for Temperature control)
+Additionally, performing polling parameters from Vacom and publishing in JSON format to status MQTT Topic
+
+If you just need to write some Modbus register on MQTT command & poll it back with simple scaling  - you can use item type #4 (Modbus dimmer)
+
+Config example (refer https://github.com/anklimov/lighthub/wiki/Configuring):   
+
+{
+  "items": {
+    "bth1":[4,[96,0,0,255]] 
+    },
+  "mqtt":["lighthub-07","m2m.eclipse.org"]
+  }
+
+Note: this config example available at URL http://lazyhome.ru/de-ad-be-ef-fe-07.config.json - so just set mac address of device by command “mac de:ad:be:ef:fe:07” for test.
+
+
+Item notation: 
+4 - Modbus dimmer item type
+
+Param1: = 96 - Decimal address of modbus device
+Param2: = 0 - Modbus register to write (and read while polling)
+Param3: = 0 - mask (optional. Default value “-1”  - see below for explanations)
+Param4:= 255 - Maximum Value for scaling MQTT input value = 100  to register value  (Optional. Default MaxValue 0x3f. It is equivalent of “100" on input.  If value == 0 - no scaling)
+
+Mask:
+if mask == 1 - Value comes to most significant byte of 16 bit register word, another byte = 0xff
+if mask == 0 - Value comes to least significant byte of 16 bit register word, another byte = 0xff
+any other mask - put Value as 16 bit word without any modification
+if mask == -1 (or parameter omitted) - no register polling 
+  
+Note: Serial line parameters for itemtype 4 is 9600:8N1 (look for “dimPar" and “MODBUS_SERIAL_BAUD” definitions  in  config.h if you need to change it) 
