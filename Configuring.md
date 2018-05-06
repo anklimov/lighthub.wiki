@@ -8,7 +8,10 @@
 # Useful CLI commands:
 * mac 11:22:33:44:55:66  - writing custom MAC address to NVRAM
 * save - writing currently loaded config from RAM to NVRAM
-* get <servername> - retrieve config from server and store servername to NVRAM
+* get <servername> - retrieve config from server and store servername to NVRAM (default servername: lazyhome.ru)
+* ip [ip[ dns[ gw[ subnet]]]] - configure and save to NVRAM static ip. if no parameters - DHCP will be used
+* load - load config from NVRAM
+* kill - test watchdog timer (normally, causes reboot)
 
 The example of config files you can find in config folder
 Note: in real configs comments are not allowed
@@ -24,11 +27,11 @@ Below is brief explanation of basic configuration values:
                  "28FFF95533160459":{"emit":"t_bath1","item":"h_bath1"},
         },
 
-
+```
 
 // Every Lighthub's object are "item": lamp, dimmer, termostat, relay, led etc
 // item is accessible via mqtt bus as /myhome/in/itemname
-```
+
 ```
 #define I_TYPE 0 //Type of item
 #define I_ARG  1 //Chanel-type depended argument or array of arguments (pin, address etc)
@@ -37,9 +40,9 @@ Below is brief explanation of basic configuration values:
 #define I_EXT  4 //Chanell-depended extension - array
 ```
 There are two mandatory elements in item's array: type and address
-// 1-st element of array is item type
+1-st element of array is item type
 
-// Item types:
+# Item types:
 ```
 #define CH_DIMMER 0    //DMX out 1 ch
 #define CH_RGBW    1   //DMX out 4 ch
@@ -53,7 +56,7 @@ There are two mandatory elements in item's array: type and address
 #define CH_VC      9  //Vacom modbus motor regulator
 ```
  
-Address is channel depended. Pin for relay, modbus address for modbus channel, DMX address for DMX-512 channel, array$
+Address is channel depended. Pin# for relay, DMX address for DMX-512 channel, array for Modbus channel
 
 ```
  "items":{
@@ -74,9 +77,11 @@ Address is channel depended. Pin for relay, modbus address for modbus channel, D
         "light_en":[6,29,1,1],
         "water":[6,36,1,1]
          },
+```
 
-// Inputs configuration chapter
-//
+# Inputs configuration chapter
+
+```
 // "in" syntax
 // "pin": { "T":type, "emit":"out_emit", item:"out_item", "scmd": "ON,OFF,TOGGLE,INCREASE,DECREASE", "rcmd": "ON,OFF,TO$
 
