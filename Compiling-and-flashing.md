@@ -86,7 +86,7 @@ platformio device monitor -b 115200
 * Define MY_CONFIG_SERVER directive with any applicable http (not https) server address, available for you. If no http server you have - just install [web-server-chrome plugin](chrome://extensions/?id=ofhbbkphhbklhfoeikjpcbhemlocgigb) on your PC browser and setup your PC local IP address in MY_CONFIG_SERVER before compilation.
 * Compile and flash firmware.
 * Connect Ethernet Board with router LAN connection (DHCP should be enabled) and connect Arduino Mega or DUE to PC with USB cable
-* Configure terminal on 115200 Baud and use Command Line interface to invoke command `set 12:34:56:78:90:EE` (with unique MAC you want)
+* Configure terminal on 115200 Baud and use Command Line interface to invoke command `mac 12:34:56:78:90:EE` (with unique MAC you want)
 * Create and place JSON config in root folder of your web server with name like "12-34-56-78-90-ee.config.json" 
 * Restart board
 * Upon successful testing of configuration - save it NVRAM.
