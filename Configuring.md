@@ -120,13 +120,14 @@ Additionally, performing polling parameters from Vacom and publishing in JSON fo
 If you just need to write some Modbus register on MQTT command & poll it back with simple scaling  - you can use item type #4 (Modbus dimmer)
 
 Config example (refer https://github.com/anklimov/lighthub/wiki/Configuring):   
-
+```
 {
   "items": {
     "bth1":[4,[96,0,0,255]] 
     },
   "mqtt":["lighthub-07","m2m.eclipse.org"]
   }
+```
 
 Note: this config example available at URL http://lazyhome.ru/de-ad-be-ef-fe-07.config.json - so just set mac address of device by command “mac de:ad:be:ef:fe:07” for test.
 
