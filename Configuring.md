@@ -132,12 +132,12 @@ Note: this config example available at URL http://lazyhome.ru/de-ad-be-ef-fe-07.
 
 
 Item notation: 
-4 - Modbus dimmer item type
+* 4 - Modbus dimmer item type
 
-Param1: = 96 - Decimal address of modbus device
-Param2: = 0 - Modbus register to write (and read while polling)
-Param3: = 0 - mask (optional. Default value “-1”  - see below for explanations)
-Param4:= 255 - Maximum Value for scaling MQTT input value = 100  to register value  (Optional. Default MaxValue 0x3f. It is equivalent of “100" on input.  If value == 0 - no scaling)
+* Param1: = 96 - Decimal address of modbus device
+* Param2: = 0 - Modbus register to write (and read while polling)
+* Param3: = 0 - mask (optional. Default value “-1”  - see below for explanations)
+* Param4:= 255 - Maximum Value for scaling MQTT input value = 100  to register value  (Optional. Default MaxValue 0x3f. It is equivalent of “100" on input.  If value == 0 - no scaling)
 
 Mask:
 if mask == 1 - Value comes to most significant byte of 16 bit register word, another byte = 0xff
