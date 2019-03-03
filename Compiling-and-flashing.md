@@ -72,6 +72,16 @@ platformio device monitor -b 115200
 * MODBUS_DISABLE // disable Modbus support
 * OWIRE_DISABLE // disable OneWire support
 * ARTNET_ENABLE //Enable Artnet protocol support
+* AVR_DMXOUT_PIN=18 // PIN for DMX OUT (Only for AVR architecture)
+* LAN_INIT_DELAY=2000
+* ESP_WIFI_AP=MYAP
+* ESP_WIFI_PWD=MYPWD
+* WIFI_MANAGER_DISABLE
+* W5500_CS_PIN=53 //Custom pin for Ethernet CS (10 on most shields)
+* SYSLOG_ENABLE
+* DEVICE_NAME=MYDEVICE
+* DHT_DISABLE
+* COUNTER_DISABLE
 
 
 # Arduino IDE method (alternative)
