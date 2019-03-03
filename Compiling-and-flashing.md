@@ -2,10 +2,10 @@
 # Platformio
 * Prefered and easiest way to compile project is using platformio toolchain, suitable for Arduino Due, Arduino Mega2560, ESP8266.
 * Platformio will automatically download and install all required libraries for you.
-* You need updated bootloader in Mega as well to allow watchdor working. 
+* You need updated bootloader in very ancient Megas as to allow watchdog working. (If you faced with "Mad Led issue" after Watchdog triggering). Easiest way to use Arduino IDE and re-flash bootloader to fix this issue.
 
 # Due compilation issue "USART0_Handler redefinition"
-Please, open  /variants/arduino_due_x/variant.cpp file, then edit USART0_Handler method definition like this
+Please, edit  /variants/arduino_due_x/variant.cpp file (usually located at `~/.platformio/packages/framework-arduinosam/variants/arduino_due_x/variant.cpp`), and add line
 ```
 void USART0_Handler(void)  __attribute__((weak));
 ```
@@ -84,11 +84,13 @@ platformio device monitor -b 115200
 * COUNTER_DISABLE
 
 
-# Arduino IDE method (alternative)
+# Arduino IDE method (Platformio alternative)
 * Arduino 1.6.9 IDE or newer required.
-* Suitable for Arduino Due, Arduino Mega2560, ESP8266 but not possible to define compiller options except editing "options.h".
+* Suitable for Arduino Due, Arduino Mega2560, ESP8266 
 * Updated bootloader required if you have old Mega board and "Mad led" issue after watchdog timer triggering (Use SPI programmer and Tools/burn bootloader menu in Arduino IDE to update bootloader)
-* Libraries, installed to IDE 
+* All Libraries, should be manually installed to IDE 
+* If you've using Arduino IDE to compile & flash firmware, it will use Default options below and you will not able to configure additional compilers options except edit "options.h" file
+
 # Dependencies
 (quite big number of libs required. Use git clone to have your local copy in your Arduino libs folder)
 Please check updates for all dependences.
