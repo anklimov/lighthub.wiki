@@ -1,18 +1,14 @@
-# Arduino IDE method 
-* Arduino 1.6.9 IDE or newer required.
-* Suitable for Arduino Due, Arduino Mega2560, ESP8266 but not possible to define compillers options except editing "options.h".
-* Updated bootloader required if you have old Mega board and "Mad led" issue after watchdog timer triggering (Use SPI programmer and Tools/burn bootloader menu in Arduino IDE to update bootloader)
-* Libraries, installed to IDE (or you can just use avrdude to flash hex file provided in compield/ folder)
 
 # Platformio
 * Prefered and easiest way to compile project is using platformio toolchain, suitable for Arduino Due, Arduino Mega2560, ESP8266.
 * Platformio will automatically download and install all required libraries for you.
-* You need updated bootloader in Mega as well to allow watchdor working.
+* You need updated bootloader in Mega as well to allow watchdor working. 
 
 # Due compilation issue "USART0_Handler redefinition"
 Please, open  /variants/arduino_due_x/variant.cpp file, then edit USART0_Handler method definition like this
-
+```
 void USART0_Handler(void)  __attribute__((weak));
+```
 
 # Platformio command line build instructions
 [First of all install platformio framework.]( http://docs.platformio.org/en/latest/installation.html)  [Good tutorial for fast start in RUSSIAN.](https://geektimes.ru/post/273852/)
@@ -29,16 +25,29 @@ pio init --ide [atom|clion|codeblocks|eclipse|emacs|netbeans|qtcreator|sublimete
 ```
 Set custom build flags. first make your own copy of template
 ```bash
-cp build_flags_template.sh my_build_flags.sh
+cd custom-build-flags
+cp build_flags_template.sh build_flags_<your_target_architecture>.sh
 ```
+Where <your_target_architecture> is one of
+
+* megaatmega2560
+* due
+* esp8266
+* esp32
+* megaatmega2560-5500
+* due-5500
+* controllino
+* stm32
+* esp32
+* nrf52840_dk
+
 then edit, change or comment unnecessary sections and source it
 ```bash
-nano my_build_flags.sh
-source my_build_flags.sh
+nano build_flag_<your_target_architecture>.sh
 ```
 build and upload firmware for due|megaatmega2560|esp8266 board
 ```bash
-pio run -e due|megaatmega2560|esp8266 -t upload
+pio run -e <your_target_architecture> -t upload
 ```
 Clean pio libraries folder. Try it if you have compilation problem:
 ```bash
@@ -64,6 +73,12 @@ platformio device monitor -b 115200
 * OWIRE_DISABLE // disable OneWire support
 * ARTNET_ENABLE //Enable Artnet protocol support
 
+
+# Arduino IDE method (alternative)
+* Arduino 1.6.9 IDE or newer required.
+* Suitable for Arduino Due, Arduino Mega2560, ESP8266 but not possible to define compiller options except editing "options.h".
+* Updated bootloader required if you have old Mega board and "Mad led" issue after watchdog timer triggering (Use SPI programmer and Tools/burn bootloader menu in Arduino IDE to update bootloader)
+* Libraries, installed to IDE (or you can just use avrdude to flash hex file provided in compield/ folder)
 
 # Default compilation behavior:
 * Config server: lazyhome.ru
