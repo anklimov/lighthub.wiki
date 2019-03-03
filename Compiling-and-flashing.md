@@ -88,7 +88,28 @@ platformio device monitor -b 115200
 * Arduino 1.6.9 IDE or newer required.
 * Suitable for Arduino Due, Arduino Mega2560, ESP8266 but not possible to define compiller options except editing "options.h".
 * Updated bootloader required if you have old Mega board and "Mad led" issue after watchdog timer triggering (Use SPI programmer and Tools/burn bootloader menu in Arduino IDE to update bootloader)
-* Libraries, installed to IDE (or you can just use avrdude to flash hex file provided in compield/ folder)
+* Libraries, installed to IDE 
+# Dependencies
+(quite big number of libs required. Use git clone to have your local copy in your Arduino libs folder)
+Please check updates for all dependences.
+
+For patched libraries, appropriate GitHub repo URL provided:
+
+* Arduino-Temperature-Control-Library   https://github.com/anklimov/Arduino-Temperature-Control-Library
+* DS2482_OneWire                        https://github.com/anklimov/DS2482_OneWire
+* FastLED
+* Wire (standard)
+* Artnet				                https://github.com/anklimov/Artnet.git
+* DmxSimple                             https://github.com/anklimov/DmxSimple (for AVR) or https://github.com/anklimov/ESP-Dmx (for ESP) or https://github.com/anklimov/DmxDue (for DUE)
+* HTTPClient (for AVR)                  https://github.com/anklimov/HTTPClient or https://github.com/arduino-libraries/ArduinoHttpClient for other platforms
+* aJson                                 https://github.com/anklimov/aJson
+* CmdArduino                            https://github.com/anklimov/CmdArduino
+* EEPROM (standard for AVR) or DueFlashStorage for DUE: https://github.com/sebnil/DueFlashStorage
+* ModbusMaster                          https://github.com/anklimov/ModbusMaster
+* pubsubclient-2.6
+* DMXSerial-master (for AVR)            https://github.com/anklimov/DMXSerial
+* Ethernet                              https://github.com/anklimov/Ethernet
+* SPI (standard)
 
 # Default compilation behavior:
 * Config server: lazyhome.ru
@@ -108,13 +129,26 @@ platformio device monitor -b 115200
 * Default Alarm output topic /alarm
 
 # First launch
-* Define MY_CONFIG_SERVER directive with any applicable http (not https) server address, available for you. If no http server you have - just install [web-server-chrome plugin](chrome://extensions/?id=ofhbbkphhbklhfoeikjpcbhemlocgigb) on your PC browser and setup your PC local IP address in MY_CONFIG_SERVER before compilation.
+* Define MY_CONFIG_SERVER directive with any applicable http (not https) server address, available for you. If no http server you have - just install [web-server-chrome plugin](chrome://extensions/?id=ofhbbkphhbklhfoeikjpcbhemlocgigb) on your PC browser and setup your PC local IP address in MY_CONFIG_SERVER before compilation. If your prefers to use pre-compiled image - you can re-define config URL later, by `get` CLI command - see below
 * Compile and flash firmware.
 * Connect Ethernet Board with router LAN connection (DHCP should be enabled) and connect Arduino Mega or DUE to PC with USB cable
 * Configure terminal on 115200 Baud and use Command Line interface to invoke command `mac 12:34:56:78:90:EE` (with unique MAC you want)
+* Use command `get <URL to your config file>` to load config from your webserver (and store URL to NVRAM)
 * Create and place JSON config in root folder of your web server with name like "12-34-56-78-90-ee.config.json" 
 * Restart board
-* Upon successful testing of configuration - save it NVRAM.
+* Upon successful testing of configuration - save it NVRAM. (`save` CLI command)
 * Controller ready for operation.
 
 
+# Compiled images
+Compiled image  has been added to [compiled/](https://github.com/anklimov/lighthub/tree/master/compiled) folder. Flash your Mega 2560
+
+```bash
+avrdude  -v -V -patmega2560 -cwiring -b115200 -D -Uflash:w:firmware.hex:i
+```
+
+or flash your DUE (need to correct path and port, of course)
+```bash
+/Users/<user>/Library/Arduino15/packages/arduino/tools/bossac/1.6.1-arduino/bossac -i -d --port=cu.usbmodem1451 -U false -e -w -v -b firmware.bin -R
+```
+Note: binary images usually not up-to-date with recent code. And compiled with default settings. The preferred way, to use Platformio method compile and upload firmware to your controller.
