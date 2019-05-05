@@ -1,6 +1,6 @@
 
 # Platformio
-* Prefered and easiest way to compile project is using platformio toolchain, suitable for Arduino Due, Arduino Mega2560, ESP8266.
+* Prefered and easiest way to compile project is using platformio toolchain, suitable for Arduino Due, Arduino Mega2560, ESP8266, ESP32.
 * Platformio will automatically download and install all required libraries for you.
 * You need updated bootloader in very ancient Megas as to allow watchdog working. (If you faced with "Mad Led issue" after Watchdog triggering). Easiest way to use Arduino IDE and re-flash bootloader to fix this issue.
 
@@ -23,7 +23,7 @@ now prepare project files for your IDE
 ```bash
 pio init --ide [atom|clion|codeblocks|eclipse|emacs|netbeans|qtcreator|sublimetext|vim|visualstudio|vscode]
 ```
-Set custom build flags. first make your own copy of template
+Set custom build flags. (optionally) first make your own copy of template
 ```bash
 cd custom-build-flags
 cp build_flags_template.sh build_flags_<your_target_architecture>.sh
@@ -38,7 +38,7 @@ Where <your_target_architecture> is one of
 * due-5500
 * controllino
 * stm32
-* esp32
+* lighthub21
 * nrf52840_dk
 
 then edit, change or comment unnecessary sections and source it
@@ -60,7 +60,7 @@ platformio device monitor -b 115200
 
 # Custom build flags
 
-* MY_CONFIG_SERVER=192.168.1.1 // address of external JSON-config http://192.168.1.1/de-ad-be-ef-fe-00.config.json
+* MY_CONFIG_SERVER=192.168.1.1 // address of external JSON-config http://192.168.1.1/cnf/de-ad-be-ef-fe-00.config.json
 * WATCH_DOG_TICKER_DISABLE //disable wdt feature
 * USE_1W_PIN=49 // use direct connection to 1W devices on 49 pin, no I2C bridge DS2482-100
 * SD_CARD_INSERTED // enable sd-card support and fix lan starting
@@ -82,9 +82,10 @@ platformio device monitor -b 115200
 * DEVICE_NAME=MYDEVICE
 * DHT_DISABLE
 * COUNTER_DISABLE
+* CSSHDC_DISABLE - disable support of SCC811 and HDC1080 sensors
 
 
-# Arduino IDE method (Platformio alternative)
+# Arduino IDE method (Platformio alternative, not recomended)
 * Arduino 1.6.9 IDE or newer required.
 * Suitable for Arduino Due, Arduino Mega2560, ESP8266 
 * Updated bootloader required if you have old Mega board and "Mad led" issue after watchdog timer triggering (Use SPI programmer and Tools/burn bootloader menu in Arduino IDE to update bootloader)
@@ -126,17 +127,18 @@ For patched libraries, appropriate GitHub repo URL provided:
 * Modbus support enabled
 * OneWire support enabled
 * Artnet disabled
-* Defailt MQTT input topic: /myhome/in
-* Default MQTT topic to publish device status: /myhome/s_out
-* Default Alarm output topic /alarm
+* Defailt MQTT input topic: myhome/in
+* Default MQTT topic to publish device status: myhome/s_out
+* Default Alarm output topic alarm
 
 # First launch
+* You can use [cloud configuration utility](https://lazyhome.ru/portal)  (RU) to prepare configuration of your controllers on Web interface and store to default http server lazyhome.ru. If you prefers to use your own config server - please follow next steps  
 * Define MY_CONFIG_SERVER directive with any applicable http (not https) server address, available for you. If no http server you have - just install [web-server-chrome plugin](chrome://extensions/?id=ofhbbkphhbklhfoeikjpcbhemlocgigb) on your PC browser and setup your PC local IP address in MY_CONFIG_SERVER before compilation. If your prefers to use pre-compiled image - you can re-define config URL later, by `get` CLI command - see below
 * Compile and flash firmware.
 * Connect Ethernet Board with router LAN connection (DHCP should be enabled) and connect Arduino Mega or DUE to PC with USB cable
-* Configure terminal on 115200 Baud and use Command Line interface to invoke command `mac 12:34:56:78:90:EE` (with unique MAC you want)
-* Use command `get <URL to your config file>` to load config from your webserver (and store URL to NVRAM)
-* Create and place JSON config in root folder of your web server with name like "12-34-56-78-90-ee.config.json" 
+* Configure terminal on 115200 Baud and use Command Line interface to invoke command `mac 12:34:56:78:90:EE` (with unique MAC you want) - optionally. Have a sense for Mega2560 only. ESPx have own unique MAC, DUE have unique MAC, generated automatically from MPU ID. Refer terminal log while starting MPU to find MAC address.
+* Create and place JSON config in /cnf folder of your web server with name like "12-34-56-78-90-ee.config.json" 
+* Use command `get <config_server_IP_or_name>` to load config from your webserver (and store server name to NVRAM)
 * Restart board
 * Upon successful testing of configuration - save it NVRAM. (`save` CLI command)
 * Controller ready for operation.
