@@ -7,7 +7,7 @@
 * [OpenHab integration](https://github.com/anklimov/lighthub/wiki/OpenHab--integration)
 
 Welcome to the LightHub wiki!
-LightHub is Flexible, Arduino-Mega based SmartHome controller
+LightHub is Flexible, Arduino based SmartHome controller
 
 It allow to connect together:
 * Contact sensors (switches, buttons etc)
