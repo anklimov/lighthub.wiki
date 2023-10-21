@@ -1,0 +1,1 @@
+This Wiki is outdated - pls use https://www.lazyhome.ru/dokuwiki/doku.php?id=start
