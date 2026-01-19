@@ -1,3 +1,4 @@
+Note: this Wiki as obsoleted. Refer [lighthub wiki](https://www.lazyhome.ru/dokuwiki/doku.php) for more details
 # Table of content
 
 * Home
